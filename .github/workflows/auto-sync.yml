@@ -1,0 +1,47 @@
+name: Auto Sync - Narrative Engine AGI
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'  # Every 15 minutes
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          
+      - name: Sync Skills
+        run: |
+          echo "Syncing skills..."
+          ls -la skills/
+          
+      - name: Sync Agents
+        run: |
+          echo "Syncing agents..."
+          ls -la agents/
+          
+      - name: Run Evolution Check
+        run: |
+          python3 agents/self-evolution-loop.py || true
+          
+      - name: Commit Changes
+        run: |
+          git config --local user.email "evolution@narrative-engine.ai"
+          git config --local user.name "Evolution Bot"
+          git add -A
+          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-sync: $(date -u +%Y-%m-%d-%H:%M:%S)"
+          git push

@@ -1,0 +1,49 @@
+# Narrative Engine AGI - .gitignore
+
+# Secrets
+*.key
+*.pem
+.env
+.env.*
+credentials.json
+*.token
+
+# Downloads and media
+downloads/
+media/audio/
+media/images/
+media/videos/
+*.mp4
+*.mp3
+*.wav
+*.aiff
+*.jpg
+*.png
+
+# Temporary files
+*.tmp
+*.temp
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+
+# Node modules
+node_modules/
+
+# Large models
+*.gguf
+*.bin
+*.safetensors
+
+# OpenClaw state (not project state)
+.openclaw/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Build artifacts
+dist/
+build/
